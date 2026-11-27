@@ -1,402 +1,377 @@
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101010">
-<title>ANGO SENSI 🇦🇴</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANGO SENSI 2.0 | Naruto</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 body{
+ margin:0;
+ background:#100906;
+ color:white;
  font-family:Arial,sans-serif;
- background:#090909;color:white;
 }
 header{
- background:linear-gradient(135deg,#d71920,#111 65%);
- padding:25px 15px;text-align:center;
- border-bottom:3px solid #ffcf00;
+ min-height:220px;
+ padding:35px 15px;
+ text-align:center;
+ background:
+ linear-gradient(#0005,#160500dd),
+ url("naruto-wallpaper.png") center/cover;
+ border-bottom:3px solid #ff7518;
 }
-.flag{
- width:95px;height:58px;margin:15px auto;
- background:linear-gradient(to bottom,#d71920 50%,#000 50%);
- display:flex;align-items:center;justify-content:center;
- font-size:27px;border:1px solid white;
+header h1{
+ font-size:36px;
+ color:#ff8b20;
+ text-shadow:2px 3px 8px black;
 }
-header h1{font-size:32px;color:#ffcf00}
-header p{margin-top:8px}
-nav{
- display:flex;justify-content:center;gap:10px;
- flex-wrap:wrap;padding:15px;background:#151515;
+header p{font-weight:bold}
+main{max-width:700px;margin:auto;padding:15px}
+.card{
+ background:#19110e;
+ border:1px solid #a94b1d;
+ border-radius:15px;
+ padding:18px;
+ margin-bottom:18px;
+ box-shadow:0 0 15px #ff510b22;
 }
-button,select,input{
- padding:12px;border-radius:9px;border:none;
- font-size:15px;
+h2{color:#ff923b}
+label{display:block;margin:13px 0 7px}
+select,input{
+ width:100%;
+ padding:13px;
+ border-radius:9px;
+ border:1px solid #a94b1d;
+ background:#2b1b14;
+ color:white;
 }
 button{
- background:#e51d2a;color:white;font-weight:bold;
- cursor:pointer;
+ width:100%;
+ padding:14px;
+ margin-top:13px;
+ border:0;
+ border-radius:10px;
+ background:linear-gradient(90deg,#e94c0b,#ffae27);
+ color:#190b04;
+ font-weight:bold;
+ font-size:15px;
 }
-button:active{transform:scale(.97)}
-main{max-width:850px;margin:auto;padding:18px}
-.card{
- background:#171717;border:1px solid #303030;
- border-radius:15px;padding:20px;margin-bottom:18px;
+button.secondary{
+ background:#302018;
+ color:white;
+ border:1px solid #ff781e;
 }
-h2{color:#ffcf00;margin-bottom:15px}
-label{display:block;margin:14px 0 7px}
-select,input{
- width:100%;background:#252525;color:white;
- border:1px solid #444;
+.stat{
+ display:flex;
+ justify-content:space-between;
+ padding:12px 4px;
+ border-bottom:1px solid #493024;
 }
-.full{width:100%;margin-top:18px}
-.result{
- background:#090909;border:1px solid #e51d2a;
- padding:17px;border-radius:12px;margin-top:17px;
-}
-.value{
- display:flex;justify-content:space-between;
- padding:12px;border-bottom:1px solid #333;
-}
-.value strong{color:#ffcf00}
-.small{color:#bbb;font-size:13px;line-height:1.6}
-.profile{
- width:110px;height:110px;border-radius:50%;
- margin:12px auto;background:#292929;
- border:3px solid #ffcf00;
- display:flex;align-items:center;justify-content:center;
- font-size:36px;
-}
-footer{text-align:center;padding:25px;color:#aaa}
+.stat strong{color:#ffad37}
+.small{font-size:12px;color:#c9b5a7}
+footer{text-align:center;padding:20px;color:#ffad64}
 </style>
 </head>
-<!-- Google Analytics - ANGO SENSI -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VKGXXFXRYN"></script>
 
-<script>
-  window.dataLayer = window.dataLayer || [];
-
-  function gtag() {
-    dataLayer.push(arguments);
-  }
-
-  gtag('js', new Date());
-
-  gtag('config', 'G-VKGXXFXRYN');
-</script>
 <body>
 
 <header>
- <div class="flag">☭</div>
- <h1>ANGO SENSI</h1>
- <p>🇦🇴 A tua sensibilidade, o teu estilo!</p>
- <p>FREE FIRE • ANDROID • iPHONE • PC</p>
+<h1>🔥 ANGO SENSI 2.0</h1>
+<p>NARUTO EDITION</p>
+<small>FREE FIRE SENSITIVITY GENERATOR</small>
 </header>
-
-<nav>
- <button onclick="ir('gerador')">🎯 Gerador</button>
- <button onclick="ir('dispositivos')">📱 Dispositivos</button>
- <button onclick="ir('dicas')">⚡ Dicas</button>
- <button onclick="ir('sobre')">👑 Nobody</button>
-</nav>
 
 <main>
 
-<section class="card" id="gerador">
- <h2>🎯 GERADOR DE SENSI</h2>
+<section class="card">
+<h2>🍥 DISPOSITIVO</h2>
 
- <label for="tipo">Tipo de dispositivo</label>
- <select id="tipo" onchange="atualizarMarcas()">
-  <option value="Android">Android</option>
-  <option value="iPhone">iPhone</option>
-  <option value="PC">PC / Emulador</option>
- </select>
+<label>Marca do celular</label>
+<select id="brand"></select>
 
- <label for="marca">Marca</label>
- <select id="marca" onchange="atualizarModelos()"></select>
+<label>Modelo do celular</label>
+<select id="model"></select>
 
- <label for="modelo">Modelo do dispositivo</label>
- <select id="modelo"></select>
+<label>Estilo de jogo</label>
+<select id="style">
+<option value="capa">Capa / Headshot</option>
+<option value="rush">Rush / Agressivo</option>
+<option value="balanced">Equilibrado</option>
+<option value="precision">Precisão</option>
+</select>
 
- <label for="ram">Memória RAM</label>
- <select id="ram">
-  <option value="2">2 GB</option>
-  <option value="3">3 GB</option>
-  <option value="4" selected>4 GB</option>
-  <option value="6">6 GB</option>
-  <option value="8">8 GB</option>
-  <option value="12">12 GB</option>
-  <option value="16">16 GB ou mais</option>
- </select>
+<label>Escala de sensibilidade</label>
+<select id="scale">
+<option value="200">0 - 200</option>
+<option value="100">0 - 100</option>
+</select>
 
- <label for="estilo">Estilo de jogo</label>
- <select id="estilo">
-  <option value="capa">Dar capa / Headshots</option>
-  <option value="equilibrado">Equilibrado</option>
-  <option value="precisao">Precisão e controlo</option>
- </select>
+<label>Versão do Free Fire</label>
+<select id="version">
+<option>Última atualização instalada</option>
+<option>OB55</option>
+<option>Outra</option>
+</select>
 
- <label for="escala">Escala de sensibilidade</label>
- <select id="escala">
-  <option value="100">0–100</option>
-  <option value="200" selected>0–200</option>
- </select>
-
- <button class="full" onclick="gerar()">🔥 GERAR MINHA SENSI</button>
-
- <div id="resultado" class="result" hidden>
-  <h2>🔥 A TUA SENSI</h2>
-  <div id="valores"></div>
-  <p class="small" id="resumo"></p>
-  <button class="full" onclick="copiar()">📋 COPIAR CONFIGURAÇÃO</button>
- </div>
+<button onclick="generate()">🔥 GERAR MINHA SENSI</button>
 </section>
 
-<section class="card" id="dispositivos">
- <h2>📱 MODELOS DISPONÍVEIS</h2>
- <p class="small">
- O catálogo inclui modelos populares e famílias de dispositivos.
- Se um modelo não aparecer, escolhe o mais próximo da mesma marca.
- </p>
- <div id="catalogo"></div>
+<section class="card">
+<h2>⚡ RESULTADO</h2>
+<div id="result" class="small">
+Escolhe o dispositivo e gera a tua SENSI.
+</div>
+
+<button onclick="copySensi()">📋 COPIAR SENSI</button>
+<button class="secondary" onclick="saveSensi()">💾 GUARDAR PERFIL</button>
 </section>
 
-<section class="card" id="dicas">
- <h2>⚡ DICAS PARA REDUZIR O LAG</h2>
- <p>✅ Fecha aplicações que não estás a utilizar.</p><br>
- <p>✅ Reduz os gráficos se o jogo estiver lento.</p><br>
- <p>✅ Mantém espaço livre no armazenamento.</p><br>
- <p>✅ Usa uma ligação estável à Internet.</p><br>
- <p>✅ Testa a sensibilidade no campo de treino.</p><br>
- <p class="small">Nota: o site recomenda configurações, mas não consegue aumentar fisicamente os FPS do dispositivo nem garantir headshots.</p>
-</section>
-
-<section class="card" id="sobre">
- <h2>👑 CRIADOR</h2>
- <div class="profile">N</div>
- <h3 style="text-align:center">NOBODY</h3>
- <p class="small" style="text-align:center;margin-top:10px">
- ANGO SENSI 🇦🇴 — Projeto dedicado à comunidade Free Fire.
- </p>
- <p class="small" style="text-align:center;margin-top:12px">
- Para usar uma fotografia verdadeira do Nobody, substitui o círculo acima por uma imagem tua autorizada.
- </p>
+<section class="card">
+<h2>📜 HISTÓRICO</h2>
+<div id="history">Nenhum perfil guardado.</div>
 </section>
 
 </main>
 
 <footer>
- <p>🇦🇴 ANGO SENSI © 2026</p>
- <p class="small">Projeto independente de configurações para jogadores.</p>
+ANGO SENSI 2.0 © 2026<br>
+NARUTO × FREE FIRE
 </footer>
 
 <script>
-const modelos={
- Android:{
-  "ZTE":[
-   "ZTE Blade A35","ZTE Blade A36","ZTE Blade A45",
-   "ZTE Blade A45s","ZTE Blade A51","ZTE Blade A52",
-   "ZTE Blade A53","ZTE Blade A54","ZTE Blade A55",
-   "ZTE Blade A56","ZTE Blade V50","ZTE Nubia Neo"
-  ],
-  "Samsung":[
-   "Galaxy A03","Galaxy A04","Galaxy A05","Galaxy A06",
-   "Galaxy A12","Galaxy A13","Galaxy A14","Galaxy A15",
-   "Galaxy A16","Galaxy A24","Galaxy A25","Galaxy A34",
-   "Galaxy A35","Galaxy A54","Galaxy A55","Galaxy S21",
-   "Galaxy S22","Galaxy S23","Galaxy S24","Galaxy S25"
-  ],
-  "Tecno":[
-   "Pop 5","Pop 7","Pop 8","Pop 9","Pop 10",
-   "Spark 8","Spark 10","Spark 20","Spark 30",
-   "Spark 40","Pova 4","Pova 5","Pova 6","Pova 7"
-  ],
-  "Infinix":[
-   "Smart 6","Smart 7","Smart 8","Smart 9",
-   "Hot 10","Hot 11","Hot 12","Hot 30","Hot 40",
-   "Hot 50","Hot 60","Note 12","Note 30",
-   "Note 40","GT 10 Pro","GT 20 Pro"
-  ],
-  "Xiaomi / Redmi":[
-   "Redmi 9A","Redmi 10A","Redmi 12C","Redmi 13C",
-   "Redmi 14C","Redmi Note 10","Redmi Note 11",
-   "Redmi Note 12","Redmi Note 13","Redmi Note 14",
-   "POCO C65","POCO C75","POCO X5","POCO X6",
-   "POCO X7","POCO F5","POCO F6"
-  ],
-  "Huawei":[
-   "Y6","Y7","Y8p","Y9","Y9a","Nova 9",
-   "Nova 10","Nova 11","Nova 12","Nova 13"
-  ],
-  "OPPO":[
-   "A16","A17","A18","A38","A58","A60",
-   "A78","A98","Reno 8","Reno 10","Reno 12"
-  ],
-  "Realme":[
-   "C11","C21","C25","C30","C33","C35",
-   "C51","C53","C55","C61","C63","C67",
-   "Narzo 50","Narzo 60","GT Neo 3"
-  ],
-  "Vivo":[
-   "Y15","Y16","Y17s","Y20","Y21","Y22",
-   "Y27","Y28","Y36","Y100","V25","V29","V30"
-  ],
-  "Itel":[
-   "A23","A25","A27","A49","A50","A60",
-   "A70","A80","P40","P55","S23","S24"
-  ],
-  "Motorola":[
-   "Moto E13","Moto E14","Moto G13","Moto G14",
-   "Moto G23","Moto G24","Moto G34","Moto G54",
-   "Moto G84","Edge 40","Edge 50"
-  ],
-  "Google Pixel":[
-   "Pixel 6a","Pixel 7a","Pixel 8a",
-   "Pixel 7","Pixel 8","Pixel 9","Pixel 10"
-  ],
-  "OnePlus":[
-   "Nord N20","Nord N30","Nord CE 3","Nord CE 4",
-   "OnePlus 10","OnePlus 11","OnePlus 12","OnePlus 13"
-  ],
-  "Sony":[
-   "Xperia 10 IV","Xperia 10 V","Xperia 10 VI",
-   "Xperia 1 IV","Xperia 1 V","Xperia 1 VI"
-  ]
- },
- iPhone:{
-  "Apple":[
-   "iPhone 7","iPhone 8","iPhone X","iPhone XR",
-   "iPhone XS","iPhone 11","iPhone 12","iPhone 13",
-   "iPhone 14","iPhone 15","iPhone 16","iPhone 17",
-   "iPhone 11 Pro","iPhone 12 Pro","iPhone 13 Pro",
-   "iPhone 14 Pro","iPhone 15 Pro","iPhone 16 Pro",
-   "iPhone 17 Pro"
-  ]
- },
- PC:{
-  "Windows PC":[
-   "PC básico","PC 4 GB RAM","PC 8 GB RAM",
-   "PC 16 GB RAM","PC gamer","Portátil gamer",
-   "BlueStacks","LDPlayer","MEmu"
-  ],
-  "Mac":[
-   "Mac Intel","MacBook Air M1","MacBook Air M2",
-   "MacBook Air M3","MacBook Pro M1","MacBook Pro M2",
-   "MacBook Pro M3","MacBook Pro M4"
-  ]
- }
+
+// CATÁLOGO DE CELULARES
+
+const devices={
+"ZTE":[
+"Blade A35","Blade A36","Blade A34",
+"Blade A53","Blade A54","Blade A55",
+"Blade A56","Blade A72","Blade A73",
+"Blade V40","Blade V50"
+],
+"Samsung":[
+"Galaxy A05","Galaxy A05s","Galaxy A06",
+"Galaxy A14","Galaxy A15","Galaxy A16",
+"Galaxy A24","Galaxy A25","Galaxy A34",
+"Galaxy A35","Galaxy A54","Galaxy A55",
+"Galaxy S20 FE","Galaxy S21","Galaxy S22",
+"Galaxy S23","Galaxy S24","Galaxy S25"
+],
+"Infinix":[
+"Smart 8","Smart 9","Hot 30","Hot 40",
+"Hot 40i","Hot 50","Hot 50 Pro",
+"Note 30","Note 40","Note 50",
+"GT 10 Pro","GT 20 Pro"
+],
+"Tecno":[
+"Pop 8","Pop 9","Spark 10","Spark 20",
+"Spark 20 Pro","Spark 30","Spark 40",
+"Camon 20","Camon 30","Camon 40",
+"Pova 5","Pova 6","Pova 7"
+],
+"Apple":[
+"iPhone 8","iPhone X","iPhone 11",
+"iPhone 11 Pro","iPhone 12","iPhone 13",
+"iPhone 14","iPhone 15","iPhone 16","iPhone 17"
+],
+"Xiaomi":[
+"Redmi 12","Redmi 13C","Redmi 14C",
+"Redmi Note 12","Redmi Note 13",
+"Redmi Note 14","Poco C65","Poco X5",
+"Poco X6","Poco X7","Poco F6"
+],
+"Oppo":[
+"A17","A18","A38","A58","A60","A78",
+"Reno 10","Reno 11","Reno 12"
+],
+"Realme":[
+"C51","C53","C55","C61","C63","C67",
+"Note 50","Narzo 60","GT Neo 3"
+],
+"Motorola":[
+"Moto E13","Moto E14","Moto G14",
+"Moto G24","Moto G34","Moto G54",
+"Moto G84","Edge 40"
+],
+"Huawei":[
+"Y6p","Y7a","Y9a","Nova 9",
+"Nova 11","Nova 12"
+],
+"Itel":[
+"A18","A49","A50","A60","A70",
+"P40","P55"
+],
+"Vivo":[
+"Y16","Y17s","Y27","Y28","Y36","V29"
+],
+"OnePlus":[
+"Nord N30","Nord CE 3 Lite",
+"Nord CE 4","Nord 3","OnePlus 11","OnePlus 12"
+],
+"Outro":["Outro modelo"]
 };
 
-function atualizarMarcas(){
- const tipo=document.getElementById("tipo").value;
- const marca=document.getElementById("marca");
- marca.innerHTML="";
- Object.keys(modelos[tipo]).forEach(m=>{
-  marca.add(new Option(m,m));
+const brand=document.getElementById("brand");
+const model=document.getElementById("model");
+
+Object.keys(devices).forEach(b=>{
+ brand.add(new Option(b,b));
+});
+
+function updateModels(){
+ model.innerHTML="";
+ devices[brand.value].forEach(m=>{
+  model.add(new Option(m,m));
  });
- atualizarModelos();
+ if(brand.value==="ZTE")model.value="Blade A35";
 }
 
-function atualizarModelos(){
- const tipo=document.getElementById("tipo").value;
- const marca=document.getElementById("marca").value;
- const campo=document.getElementById("modelo");
- campo.innerHTML="";
- (modelos[tipo][marca]||[]).forEach(m=>{
-  campo.add(new Option(m,m));
- });
-}
+brand.addEventListener("change",updateModels);
+updateModels();
 
-function gerar(){
- const tipo=document.getElementById("tipo").value;
- const modelo=document.getElementById("modelo").value;
- const ram=Number(document.getElementById("ram").value);
- const estilo=document.getElementById("estilo").value;
- const escala=Number(document.getElementById("escala").value);
+// PRESETS DE SENSIBILIDADE
 
- let base=escala===200?170:85;
- if(ram<=3)base-=8;
- if(ram>=8)base+=5;
- if(tipo==="PC")base+=5;
+const presets={
+ capa:[195,190,180,165,90,145],
+ rush:[200,195,185,175,100,155],
+ balanced:[185,175,165,150,85,130],
+ precision:[170,160,150,135,70,115]
+};
 
- let fatores={
-  "Geral":1,
-  "Ponto vermelho":0.98,
-  "Mira 2x":0.92,
-  "Mira 4x":0.84,
-  "Mira AWM":0.62,
-  "Olhadinha":0.90
+const names=[
+ "Geral","Red Dot","Mira 2x",
+ "Mira 4x","AWM / Sniper","Olhadinha"
+];
+
+let current=null;
+
+// GERADOR
+
+function generate(){
+
+ const max=Number(
+ document.getElementById("scale").value
+ );
+
+ const style=document.getElementById("style").value;
+
+ const values=presets[style].map(v=>
+ Math.min(max,Math.round(v*max/200))
+ );
+
+ const device=brand.value+" "+model.value;
+
+ current={
+ device,
+ style,
+ values,
+ dpi:390,
+ fire:52,
+ version:document.getElementById("version").value
  };
 
- if(estilo==="precisao"){
-  fatores["Geral"]-=0.10;
-  fatores["Ponto vermelho"]-=0.10;
-  fatores["Mira 2x"]-=0.08;
-  fatores["Mira 4x"]-=0.08;
- }
- if(estilo==="equilibrado"){
-  fatores["Geral"]-=0.04;
-  fatores["Ponto vermelho"]-=0.03;
- }
- if(estilo==="capa"){
-  fatores["Geral"]+=0.04;
-  fatores["Ponto vermelho"]+=0.04;
- }
+ let html="";
 
- let saida={};
- for(const [nome,fator] of Object.entries(fatores)){
-  saida[nome]=Math.max(0,Math.min(escala,
-   Math.round(base*fator)
-  ));
- }
-
- window.configGerada=saida;
-
- document.getElementById("valores").innerHTML=
-  Object.entries(saida).map(([k,v])=>
-   `<div class="value"><span>${k}</span><strong>${v}</strong></div>`
-  ).join("");
-
- document.getElementById("resumo").textContent=
-  "Dispositivo: "+modelo+
-  " | RAM selecionada: "+ram+" GB"+
-  " | Escala: 0–"+escala+
-  ". Valores iniciais para testar e ajustar.";
-
- document.getElementById("resultado").hidden=false;
-}
-
-function copiar(){
- if(!window.configGerada)return;
- const texto="ANGO SENSI 🇦🇴\n"+
- Object.entries(window.configGerada)
- .map(([k,v])=>k+": "+v).join("\n");
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(texto)
-  .then(()=>alert("Configuração copiada!"))
-  .catch(()=>alert(texto));
- }else{
-  prompt("Copia a tua configuração:",texto);
- }
-}
-
-function ir(id){
- document.getElementById(id).scrollIntoView({
-  behavior:"smooth"
+ names.forEach((name,i)=>{
+  html+=`
+  <div class="stat">
+   <span>${name}</span>
+   <strong>${values[i]}</strong>
+  </div>`;
  });
+
+ html+=`
+ <div class="stat">
+  <span>DPI sugerido</span>
+  <strong>390</strong>
+ </div>
+ <div class="stat">
+  <span>Botão de tiro</span>
+  <strong>52%</strong>
+ </div>
+ <p class="small">
+ Aparelho: ${device}<br>
+ Estilo: ${style}<br>
+ Versão: ${current.version}
+ </p>`;
+
+ document.getElementById("result").innerHTML=html;
 }
 
-atualizarMarcas();
+// COPIAR
 
-document.getElementById("catalogo").innerHTML=
- Object.entries(modelos).map(([tipo,marcas])=>
-  `<h3 style="color:#ffcf00;margin:18px 0 8px">${tipo}</h3>`+
-  Object.entries(marcas).map(([marca,lista])=>
-   `<p style="margin:8px 0"><strong>${marca}:</strong> `+
-   lista.join(", ")+"</p>"
-  ).join("")
- ).join("");
+function copySensi(){
+
+ if(!current){
+  alert("Gera primeiro a tua SENSI!");
+  return;
+ }
+
+ const text=
+ "ANGO SENSI 2.0\n"+
+ current.device+"\n"+
+ names.map((n,i)=>
+ n+": "+current.values[i]).join("\n")+
+ "\nDPI: "+current.dpi+
+ "\nBotão de tiro: "+current.fire+"%";
+
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text)
+  .then(()=>alert("SENSI copiada!"))
+  .catch(()=>alert(text));
+ }else{
+  alert(text);
+ }
+}
+
+// GUARDAR
+
+function saveSensi(){
+
+ if(!current){
+  alert("Gera primeiro!");
+  return;
+ }
+
+ let history=JSON.parse(
+ localStorage.getItem("angoHistory")||"[]"
+ );
+
+ history.unshift(current);
+ history=history.slice(0,12);
+
+ localStorage.setItem(
+ "angoHistory",JSON.stringify(history)
+ );
+
+ showHistory();
+ alert("Perfil guardado!");
+}
+
+// HISTÓRICO
+
+function showHistory(){
+
+ const history=JSON.parse(
+ localStorage.getItem("angoHistory")||"[]"
+ );
+
+ document.getElementById("history").innerHTML=
+ history.length?
+ history.map(p=>`
+ <div class="stat">
+ <span>${p.device} - ${p.style}</span>
+ <strong>${p.values[0]}</strong>
+ </div>
+ `).join("")
+ :"Nenhum perfil guardado.";
+}
+
+showHistory();
+
 </script>
-
 </body>
 </html>
